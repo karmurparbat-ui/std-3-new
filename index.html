@@ -1,1 +1,1587 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ધોરણ ૩ ત્રિમાસિક કસોટી પ્રશ્નપત્ર પોર્ટલ (૨૦૨૬-૨૭)</title>
 
+<!-- Google Fonts for Gujarati & English -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- High-Quality Native Gujarati Rendering Engine Libraries -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.11/html-to-image.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&display=swap');
+
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #eff6ff;
+  --text: #1f2937;
+  --bg: #f1f5f9;
+  --card: #ffffff;
+  --border: #334155;
+  --lo-bg: #fef3c7;
+  --lo-border: #d97706;
+  --lo-text: #92400e;
+}
+
+* { 
+  box-sizing: border-box; 
+  margin: 0; 
+  padding: 0; 
+}
+
+body {
+  font-family: 'Noto Sans Gujarati', 'Shruti', 'Gujarati Sangam MN', 'Lohit Gujarati', sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background-color: var(--bg);
+  line-height: 1.45;
+  letter-spacing: normal;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+  font-variant-ligatures: normal;
+}
+
+input, button, select, textarea, table, td, th {
+  font-family: inherit;
+}
+
+.english, .english * { 
+  font-family: 'Inter', system-ui, -apple-system, sans-serif !important; 
+}
+
+/* Control Bar */
+.control-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #1e293b;
+  color: #fff;
+  padding: 10px 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+.control-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.school-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 240px;
+}
+.school-input-wrap label {
+  font-weight: 600;
+  color: #93c5fd;
+  white-space: nowrap;
+  font-size: 14px;
+}
+.school-input-wrap input {
+  flex: 1;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #475569;
+  background: #fff;
+  font-family: 'Noto Sans Gujarati', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  outline: none;
+}
+.tabs-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tab-btn {
+  background: #334155;
+  color: #f1f5f9;
+  border: 1px solid #64748b;
+  padding: 6px 11px;
+  border-radius: 6px;
+  font-family: 'Noto Sans Gujarati', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: all 0.2s ease;
+}
+.tab-btn:hover { background: #475569; color: #fff; }
+.tab-btn.active {
+  background: #2563eb !important;
+  border-color: #60a5fa !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(37,99,235,0.5);
+}
+.action-btns {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.print-btn {
+  background: #475569;
+  color: #fff;
+  border: none;
+  padding: 8px 13px;
+  border-radius: 6px;
+  font-family: 'Noto Sans Gujarati', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  touch-action: manipulation;
+  transition: all 0.2s;
+}
+.print-btn:hover {
+  background: #334155;
+  transform: translateY(-1px);
+}
+.download-btn {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #fff;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 6px;
+  font-family: 'Noto Sans Gujarati', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 6px rgba(16,185,129,0.3);
+  touch-action: manipulation;
+  transition: all 0.2s;
+}
+.download-btn:hover {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  transform: translateY(-1px);
+}
+.download-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* A4 Page Styling */
+.portal-main {
+  max-width: 760px;
+  margin: 16px auto;
+  padding: 0 8px 30px;
+}
+.paper-container {
+  display: none;
+  background: var(--card);
+  border-radius: 4px;
+  padding: 16px 18px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  border: 1px solid #cbd5e1;
+  width: 100%;
+  max-width: 760px;
+  box-sizing: border-box;
+}
+.paper-container.active-paper { display: block; }
+
+/* Header Box */
+.header-box {
+  border: 1.5px solid var(--border);
+  border-radius: 5px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  background: #fdfdfe;
+  box-sizing: border-box;
+  width: 100%;
+}
+.school-name-target {
+  text-align: center;
+  font-size: 19px;
+  font-weight: 700;
+  color: #0f172a;
+  outline: none;
+  padding: 1px 4px;
+  font-family: 'Noto Sans Gujarati', sans-serif;
+}
+.school-name-target:hover, .school-name-target:focus {
+  background: #fef9c3;
+}
+.exam-title {
+  text-align: center;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #334155;
+  margin: 2px 0 6px;
+  font-family: 'Noto Sans Gujarati', sans-serif;
+}
+.info-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 6px;
+  font-size: 13.5px;
+  font-family: 'Noto Sans Gujarati', sans-serif;
+}
+.info-table td {
+  border: 1px solid #475569;
+  padding: 3px 6px;
+  font-weight: 600;
+}
+.info-table .lbl {
+  background: #f1f5f9;
+  width: 14%;
+}
+.student-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding-top: 2px;
+  font-family: 'Noto Sans Gujarati', sans-serif;
+}
+.dotted-line {
+  flex: 1;
+  border-bottom: 1.5px dotted #475569;
+  height: 12px;
+}
+
+/* Question Sections */
+.q-section {
+  margin-bottom: 10px;
+  break-inside: auto;
+  page-break-inside: auto;
+  box-sizing: border-box;
+  width: 100%;
+}
+.main-q-header {
+  background: #1e3a8a;
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  box-sizing: border-box;
+  width: 100%;
+}
+.marks-badge {
+  background: #fff;
+  color: #1e3a8a;
+  padding: 1px 7px;
+  border-radius: 12px;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  margin-left: 6px;
+}
+.sub-q-header {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #1e3a8a;
+  margin: 5px 0 3px;
+  display: flex;
+  justify-content: space-between;
+  box-sizing: border-box;
+  width: 100%;
+}
+.lo-tag {
+  display: inline-block;
+  background: var(--lo-bg);
+  color: var(--lo-text);
+  border-left: 3px solid var(--lo-border);
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 0 3px 3px 0;
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+.passage-box {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-left: 3.5px solid #2563eb;
+  border-radius: 4px;
+  padding: 6px 9px;
+  margin: 4px 0 6px;
+  font-size: 13.5px;
+  text-align: justify;
+  line-height: 1.45;
+  box-sizing: border-box;
+}
+.options-grid {
+  display: grid;
+  gap: 3px 6px;
+  margin: 3px 0 5px 6px;
+  font-size: 13px;
+  box-sizing: border-box;
+  width: 100%;
+}
+.options-grid.two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.options-grid.four-col { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.opt-item { 
+  display: flex; 
+  gap: 3px; 
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+.opt-char { font-weight: 700; color: #1e3a8a; white-space: nowrap; }
+
+.match-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin: 4px 0 6px;
+  box-sizing: border-box;
+}
+.match-table th, .match-table td {
+  border: 1px solid #94a3b8;
+  padding: 3px 5px;
+}
+.match-table th { background: #f1f5f9; font-weight: 700; }
+
+.visual-box {
+  border: 1px dashed #2563eb;
+  background: #eff6ff;
+  border-radius: 4px;
+  padding: 8px;
+  margin: 4px 0 6px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e40af;
+}
+
+.chips-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  background: #f8fafc;
+  border: 1px dashed #94a3b8;
+  padding: 3px 6px;
+  border-radius: 4px;
+  margin: 3px 0 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  box-sizing: border-box;
+}
+.chip { background: #e2e8f0; padding: 1px 4px; border-radius: 3px; }
+
+.q-item {
+  margin-bottom: 4px;
+  font-size: 13.5px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  box-sizing: border-box;
+  width: 100%;
+}
+.q-num { font-weight: 700; color: #1e3a8a; margin-right: 3px; }
+.ans-blank {
+  display: inline-block;
+  min-width: 120px;
+  border-bottom: 1.5px dotted #334155;
+  margin: 0 3px;
+  height: 12px;
+}
+.ans-line {
+  border-bottom: 1.5px dotted #334155;
+  height: 15px;
+  margin: 2px 0;
+  width: 100%;
+}
+.box-bracket {
+  display: inline-block;
+  width: 24px;
+  height: 16px;
+  border: 1px solid #334155;
+  border-radius: 3px;
+  margin-left: 5px;
+  vertical-align: middle;
+}
+.footer-note {
+  margin-top: 12px;
+  padding-top: 4px;
+  border-top: 1px solid #e2e8f0;
+  text-align: center;
+  font-size: 11px;
+  color: #94a3b8;
+  font-style: italic;
+  font-family: 'Noto Sans Gujarati', sans-serif;
+}
+
+/* Dedicated Print Styles for Vector-Perfect Gujarati Output */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 13px !important;
+  }
+  .control-bar {
+    display: none !important;
+  }
+  .portal-main {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .paper-container {
+    display: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .paper-container.active-paper {
+    display: block !important;
+  }
+  .header-box {
+    border-color: #000 !important;
+    background: #fff !important;
+  }
+  .main-q-header {
+    background: #1e3a8a !important;
+    color: #fff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .lo-tag {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .marks-badge {
+    background: #fff !important;
+    color: #1e3a8a !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .q-section {
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+  .q-item, .passage-box, .match-table, .sub-q-header {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  @page {
+    size: A4 portrait;
+    margin: 10mm 12mm 10mm 12mm;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="control-bar">
+  <div class="control-inner">
+    <div class="school-input-wrap">
+      <label for="globalSchoolInput">🏫 શાળાનું નામ:</label>
+      <input type="text" id="globalSchoolInput" value="શ્રી કોરાડા વાડી પ્રાથમિક શાળા" placeholder="શાળાનું નામ દાખલ કરો...">
+    </div>
+    <div class="tabs-wrap">
+      <button type="button" class="tab-btn active" data-subject="gujarati">📘 ગુજરાતી</button>
+      <button type="button" class="tab-btn" data-subject="maths">📐 ગણિત</button>
+      <button type="button" class="tab-btn" data-subject="evs">🌿 પર્યાવરણ</button>
+      <button type="button" class="tab-btn" data-subject="english">🔤 English</button>
+    </div>
+    <div class="action-btns">
+      <button type="button" class="print-btn" onclick="window.print()" title="પ્રિન્ટર અથવા બ્રાઉઝરથી PDF માટે">
+        <span>🖨️</span> પ્રિન્ટ / સેવ PDF
+      </button>
+      <button type="button" class="download-btn" id="btnDownloadPdf" onclick="downloadCurrentPaperPDF()" title="ડાયરેક્ટ હાઈ-ક્વોલિટી PDF ડાઉનલોડ">
+        <span>📥</span> PDF ડાઉનલોડ કરો
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="portal-main">
+
+  <!-- ==================== 1. GUJARATI PAPER ==================== -->
+  <div class="paper-container active-paper" id="paper-gujarati">
+    <div class="header-box">
+      <div class="school-name-target" contenteditable="true">શ્રી કોરાડા વાડી પ્રાથમિક શાળા</div>
+      <div class="exam-title">ત્રિમાસિક કસોટી - પ્રથમ સત્ર (૨૦૨૬-૨૭)</div>
+      <table class="info-table">
+        <tr>
+          <td class="lbl">ધોરણ:</td><td>૩ (ત્રણ)</td>
+          <td class="lbl">વિષય:</td><td>ગુજરાતી</td>
+          <td class="lbl">કુલ ગુણ:</td><td>૪૦</td>
+        </tr>
+      </table>
+      <div class="student-row">
+        <div style="flex:1; display:flex; align-items:center; gap:6px;">
+          <span>વિદ્યાર્થીનું નામ:</span><div class="dotted-line"></div>
+        </div>
+        <div style="width:130px; display:flex; align-items:center; gap:6px;">
+          <span>રોલ નં:</span><div class="dotted-line"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q1 -->
+    <div class="q-section">
+      <div class="main-q-header">
+        <span>પ્રશ્ન-૧. વાર્તાના આધારે નીચે આપેલા પ્રશ્નોના ઉત્તર માટે સાચો વિકલ્પ પસંદ કરો.</span>
+        <span class="marks-badge">૦૫ ગુણ</span>
+      </div>
+      <div class="lo-tag">[G303.13 : વર્ણનાત્મક લખાણમાંથી વિગતોનો ઉપયોગ કરે છે.]</div>
+      <div class="passage-box">
+        એક નાની કીડી હતી. તેને રસ્તામાંથી ખાંડના મોટા દાણા મળ્યા. કીડીએ વિચાર્યું, "આ દાણા મારા ઘર સુધી લઈ જાઉં". કીડીએ દાણા ઉપાડવાના ઘણા પ્રયત્ન કર્યા, પરંતુ દાણા ભારે હતા. તે એકલી તેને લઈ જઈ શકી નહીં. તેણે પોતાની સાથી કીડીઓને બોલાવી. બધી કીડીઓએ સાથે મળીને દાણા ઉપાડ્યા. ધીમે ધીમે પોતાના દર સુધી પહોંચાડી દીધા. સૌએ ભેગા મળીને આનંદથી ખાંડ ખાધી.<br>
+        બીજા દિવસે બધી કીડીઓ ખોરાકની શોધમાં જુદી-જુદી દિશામાં જવા નીકળતી હતી ત્યારે નાની કીડીએ પોતાના સાથીઓનો મદદ માટે આભાર માન્યો. તેણે નક્કી કર્યું કે જરૂર પડે ત્યારે તે પણ બીજાની મદદ કરશે. બધી કીડીઓ આનંદથી પોતાના કામમાં લાગી ગઈ.
+      </div>
+      <div class="q-item"><span class="q-num">૧.</span> કીડીને રસ્તામાંથી શું મળ્યું?
+        <div class="options-grid two-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> ઘઉંના દાણા</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> ચોખાના દાણા</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> ખાંડના મોટા દાણા</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> મીઠાના દાણા</div>
+        </div>
+      </div>
+      <div class="q-item"><span class="q-num">૨.</span> કીડીએ ખાંડના દાણા વિશે શું વિચાર્યું?
+        <div class="options-grid two-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> તેને ફેંકી દેવાનું</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> તેને ખાઈ જવાનું</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> તેને મિત્રને આપવાનું</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> તેને પોતાના ઘર સુધી લઈ જવાનું</div>
+        </div>
+      </div>
+      <div class="q-item"><span class="q-num">૩.</span> કીડીએ બધાનો આભાર કેમ માન્યો?
+        <div class="options-grid two-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> કીડીને દર સુધી પહોંચાડી હતી</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> કીડીને સારવાર કરી હતી</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> ખોરાકની શોધમાં મદદ કરી હતી</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> ખોરાક ઉપાડવામાં મદદ કરી હતી</div>
+        </div>
+      </div>
+      <div class="q-item"><span class="q-num">૪.</span> કીડી એકલી દાણો કેમ લઈ જઈ શકી નહીં?
+        <div class="options-grid two-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> દાણા હલકા હતા</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> બીજી કીડીએ ના પાડી</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> દાણા ખૂબ ભારે હતા</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> દાણા ખૂબ સસ્તા હતા</div>
+        </div>
+      </div>
+      <div class="q-item"><span class="q-num">૫.</span> કીડીએ મદદ માટે કોને બોલાવ્યા?
+        <div class="options-grid two-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> પતંગિયાને</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> મધમાખીઓને</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> ચકલીઓને</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> પોતાની સાથી કીડીઓને</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="q-section">
+      <div class="main-q-header">
+        <span>પ્રશ્ન-૨. આપેલા ફકરાના આધારે નીચે આપેલા પ્રશ્નોના સાચા વિકલ્પ પસંદ કરો.</span>
+        <span class="marks-badge">૦૫ ગુણ</span>
+      </div>
+      <div class="lo-tag">[G303.4 : માહિતીલક્ષી લખાણની વિગતોનો ઉપયોગ કરે છે.]</div>
+      <div class="passage-box">
+        અમારા ઘરની નજીક એક મોટો બગીચો છે. આ બગીચામાં લીલુંછમ ઘાસ અને રંગબેરંગી ફૂલોના છોડ છે. ત્યાં ગુલાબ, ગલગોટા, મોગરો, જાસૂદ વગેરે ફૂલોના છોડ છે. સવાર-સાંજ બગીચામાં ખૂબ સરસ સુગંધ આવે છે. બગીચામાં પક્ષીઓ માટે પાણીના કૂંડાં રાખેલાં છે. ઘણાં પક્ષીઓ ત્યાં આવીને પાણી પીએ છે. બગીચામાં લપસણી, હીંચકા અને ઊંચક-નીચકમાં રમવાની મજા આવે છે. સાંજના સમયે બાળકો રમે છે અને વડીલો બાંકડા પર બેસીને વાતો કરે છે. કેટલાક લોકો ત્યાં વાંચવા માટે આવે છે. બગીચામાં કચરાપેટી પણ છે તેથી બગીચો બહુ જ ચોખ્ખો છે.
+      </div>
+      <div class="q-item"><span class="q-num">૧.</span> બગીચામાં પક્ષીઓ માટે પાણીના કૂંડાં રાખવાનો મુખ્ય હેતુ શો હશે?
+        <div class="options-grid two-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> શણગાર</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> પક્ષીઓની તરસ છિપાવવી</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> રમવું</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> સફાઈ</div>
+        </div>
+      </div>
+      <div class="q-item"><span class="q-num">૨.</span> બગીચામાં વિવિધ ફૂલોના છોડ હોવાથી કઈ બાબત વધારે અનુભવાય?
+        <div class="options-grid two-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> અવાજ</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> સુગંધ</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> ગરમી</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> ધૂળ</div>
+        </div>
+      </div>
+      <div class="q-item"><span class="q-num">૩.</span> સાંજે બાળકો બગીચામાં શા માટે આવતાં હશે?
+        <div class="options-grid two-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> ઊંઘવા</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> રમવા</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> ભણવા</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> જમવા</div>
+        </div>
+      </div>
+      <div class="q-item"><span class="q-num">૪.</span> કેટલાક લોકો બગીચામાં વાંચવા આવે છે. બગીચાની કઈ વિશેષતા તેમને આકર્ષતી હશે?
+        <div class="options-grid two-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> શાંતિ</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> ભીડ</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> રમત</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> બજાર</div>
+        </div>
+      </div>
+      <div class="q-item"><span class="q-num">૫.</span> બગીચો બહુ જ ચોખ્ખો છે, તેનાથી લોકોની કઈ ટેવનો ખ્યાલ આવે?
+        <div class="options-grid two-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> સ્વચ્છતા</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> આળસ</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> ઉતાવળ</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> ઝઘડા</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="q-section">
+      <div class="main-q-header">
+        <span>પ્રશ્ન-૩. માગ્યા મુજબ જવાબ આપો.</span>
+        <span class="marks-badge">૦૮ ગુણ</span>
+      </div>
+      <div class="lo-tag">[G303.3 : માહિતીલક્ષી લખાણમાંથી વિગતો વચ્ચેના સંબંધો સમજે છે.]</div>
+
+      <div class="sub-q-header"><span>(અ) શબ્દોને યોગ્ય રીતે ગોઠવી અર્થપૂર્ણ વાક્ય બનાવો.</span><span style="color:#059669;">(૦૩ ગુણ)</span></div>
+      <div class="q-item"><span class="q-num">૧.</span> પડી / માછલીઓ / રંગબેરંગી / જોવાની / મજા.</div><div class="ans-line"></div>
+      <div class="q-item"><span class="q-num">૨.</span> ચાંદામામા / ગયા / વાદળ / સંતાઈ / પાછળ.</div><div class="ans-line"></div>
+      <div class="q-item"><span class="q-num">૩.</span> કરે / તાપણું / બચવા / લોકો / ઠંડીથી / છે.</div><div class="ans-line"></div>
+
+      <div class="sub-q-header"><span>(બ) કૌંસમાં આપેલા શબ્દોનો ઉપયોગ કરી ખાલી જગ્યા પૂરો.</span><span style="color:#059669;">(૦૩ ગુણ)</span></div>
+      <div class="q-item"><span class="q-num">૧.</span> _________________ તીખું લાગે છે. (કારેલું / મરચું)</div>
+      <div class="q-item"><span class="q-num">૨.</span> ચોમાસામાં વાદળાંના _________________ સાંભળવા મળે. (ગડગડાટ / ગણગણાટ)</div>
+      <div class="q-item"><span class="q-num">૩.</span> માળામાંથી સુઘરી _________________ કરતી આવી. (ફરફર / ટપટપ)</div>
+
+      <div class="sub-q-header"><span>(ક) નીચેનાં વિધાન ખરાં છે કે ખોટાં તે જણાવો.</span><span style="color:#059669;">(૦૨ ગુણ)</span></div>
+      <div class="q-item"><span class="q-num">૧.</span> ઉંદર ઘૂઘૂ કરે છે. <span class="box-bracket"></span></div>
+      <div class="q-item"><span class="q-num">૨.</span> સુઘરીના માળા જોવા પણ ન ગમે તેવા હોય. <span class="box-bracket"></span></div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="q-section">
+      <div class="main-q-header">
+        <span>પ્રશ્ન-૪. ચિત્ર આધારિત, જોડકાં અને સર્જનાત્મક પ્રશ્નો.</span>
+        <span class="marks-badge">૧૨ ગુણ</span>
+      </div>
+
+      <div class="sub-q-header"><span>(અ) ચિત્રના આધારે પ્રશ્નોના જવાબ લખો.</span><span style="color:#059669;">(૦૪ ગુણ)</span></div>
+      <div class="lo-tag">[G303.21 : પ્રકીર્ણ લખાણમાંથી વિગતો શોધે છે.]</div>
+      <div class="visual-box">
+        🐒 🌿 [ ચિત્ર: ઝાડની ડાળી પર બેઠેલા વાંદરાઓ અને તેમની સામે ડાળી પર બેઠેલી સુઘરી ] 🐦
+      </div>
+      <div class="q-item"><span class="q-num">૧.</span> ચિત્રમાં કોણ કોણ છે?</div><div class="ans-line"></div>
+      <div class="q-item"><span class="q-num">૨.</span> એમાંથી માળો કોણ બનાવે છે?</div><div class="ans-line"></div>
+      <div class="q-item"><span class="q-num">૩.</span> વાંદરા વૃક્ષ ઉપર શું કરતા હશે?</div><div class="ans-line"></div>
+      <div class="q-item"><span class="q-num">૪.</span> પક્ષી વાંદરાને શું કહેતું હશે?</div><div class="ans-line"></div>
+
+      <div class="sub-q-header" style="margin-top:6px;"><span>(બ) યોગ્ય જોડકાં જોડો :</span><span style="color:#059669;">(૦૪ ગુણ)</span></div>
+      <div class="lo-tag">[G303.2 : માહિતીલક્ષી લખાણમાંથી વિગતો શોધે છે.]</div>
+      <table class="match-table">
+        <thead>
+          <tr><th style="width:40%;">વિભાગ – અ</th><th style="width:40%;">વિભાગ – બ</th><th style="width:20%;">ઉત્તર</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>૧. પૂંછમીનારા</td><td>એ. માણસો</td><td>૧ ➔ ( &nbsp;&nbsp; )</td></tr>
+          <tr><td>૨. માળામાં ઝૂલવું</td><td>બી. વાંદરાઓ</td><td>૨ ➔ ( &nbsp;&nbsp; )</td></tr>
+          <tr><td>૩. તાપણું કરવું</td><td>સી. સુઘરી</td><td>૩ ➔ ( &nbsp;&nbsp; )</td></tr>
+          <tr><td>૪. ગડગડાટ કરવા</td><td>ડી. વાદળાં</td><td>૪ ➔ ( &nbsp;&nbsp; )</td></tr>
+        </tbody>
+      </table>
+
+      <div class="sub-q-header" style="margin-top:6px;"><span>(ક) માગ્યા મુજબ જવાબ આપો :</span><span style="color:#059669;">(૦૪ ગુણ)</span></div>
+      <div class="lo-tag">[G303.6 : માહિતીલક્ષી લખાણના આધારે સર્જન કરે છે.]</div>
+      <div class="q-item"><strong>(૧)</strong> આપેલ શબ્દમાંથી બીજા ચાર શબ્દો બનાવો: (૨ ગુણ)<br>
+        <strong>'રામનગર'</strong> = __________, __________, __________, __________
+      </div>
+      <div class="q-item" style="margin-top:4px;"><strong>(૨)</strong> સાચું વાક્ય શોધીને લખો: (૧ ગુણ)
+        <div class="options-grid two-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> બધા વાંદરા કૂદકા મારવા લાગ્યા.</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> બધા વાંદરા કૂદકા મારવા લાગ્યાં</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> મોટા વાંદરા કૂદકા મારવા લાગ્યા</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> મોટા વાંદરા કૂદકા મારવા લાગ્યાં</div>
+        </div>
+      </div>
+      <div class="q-item"><strong>(૩)</strong> 'સુઘરી માળામાં ઝૂલતી હતી.' આ વાક્ય માટે કયો પ્રશ્ન લાગુ પડશે? (૧ ગુણ)
+        <div class="options-grid two-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> સુઘરી ક્યાં ઝૂલતી હતી?</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> સુઘરી ક્યારે માળામાં ઝૂલતી હતી?</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> માળામાં કોણ ઝૂલતું હતું?</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> સુઘરી માળામાં શું કરતી હતી?</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q5 & Q6 -->
+    <div class="q-section">
+      <div class="main-q-header">
+        <span>પ્રશ્ન-૫. નીચે આપેલા પ્રશ્નોના ઉત્તર લખો. (કોઈ પણ ત્રણ)</span>
+        <span class="marks-badge">૦૬ ગુણ</span>
+      </div>
+      <div class="lo-tag">[G304.9 : દૃશ્યાત્મક વિગતોને લેખિત સ્વરૂપમાં રજૂ કરે છે.]</div>
+      <div class="q-item"><span class="q-num">૧.</span> તમને ચોમાસામાં પલળવાની મજા આવે? કેમ?</div><div class="ans-line"></div>
+      <div class="q-item"><span class="q-num">૨.</span> વાંદરાભાઈએ ઘર બનાવ્યું હોત તો શું થાત?</div><div class="ans-line"></div>
+      <div class="q-item"><span class="q-num">૩.</span> ખૂબ જોરથી પવન ફૂંકાય તો તમને ડર લાગે? કેમ?</div><div class="ans-line"></div>
+
+      <div class="main-q-header" style="margin-top:8px;">
+        <span>પ્રશ્ન-૬. નીચે આપેલા વિષય પર ચાર-પાંચ વાક્યો લખો. (કોઈ પણ એક)</span>
+        <span class="marks-badge">૦૪ ગુણ</span>
+      </div>
+      <div class="lo-tag">[G304.1 : પરિચિત પ્રસંગો, સ્થળ અને વ્યક્તિનું વર્ણન કરે છે.]</div>
+      <div class="q-item"><strong>૧.</strong> ગાય &nbsp;&nbsp;&nbsp;&nbsp; <strong>૨.</strong> મારી શાળા &nbsp;&nbsp;&nbsp;&nbsp; <strong>૩.</strong> મારો પરિવાર</div>
+      <div class="ans-line"></div><div class="ans-line"></div>
+    </div>
+
+    <div class="footer-note">સૌજન્ય: પરબતભાઇ કરમુર શ્રી કોરાડા વાડી પ્રા. શાળા</div>
+  </div>
+
+  <!-- ==================== 2. MATHEMATICS PAPER ==================== -->
+  <div class="paper-container" id="paper-maths">
+    <div class="header-box">
+      <div class="school-name-target" contenteditable="true">શ્રી કોરાડા વાડી પ્રાથમિક શાળા</div>
+      <div class="exam-title">ત્રિમાસિક કસોટી - પ્રથમ સત્ર (૨૦૨૬-૨૭)</div>
+      <table class="info-table">
+        <tr>
+          <td class="lbl">ધોરણ:</td><td>૩ (ત્રણ)</td>
+          <td class="lbl">વિષય:</td><td>ગણિત</td>
+          <td class="lbl">કુલ ગુણ:</td><td>૪૦</td>
+        </tr>
+      </table>
+      <div class="student-row">
+        <div style="flex:1; display:flex; align-items:center; gap:6px;">
+          <span>વિદ્યાર્થીનું નામ:</span><div class="dotted-line"></div>
+        </div>
+        <div style="width:130px; display:flex; align-items:center; gap:6px;">
+          <span>રોલ નં:</span><div class="dotted-line"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q1 -->
+    <div class="q-section">
+      <div class="main-q-header">
+        <span>પ્રશ્ન ૧. માગ્યા મુજબ જવાબ આપો. (પ્રકરણ ૧: નામમાં શું છે?)</span>
+        <span class="marks-badge">૧૨ ગુણ</span>
+      </div>
+      <div class="lo-tag">[CG-1: સંખ્યા પદ્ધતિ, સ્થાનકિંમત અને સંખ્યાઓની તુલના કરે છે.]</div>
+
+      <div class="sub-q-header"><span>(A) એક કે બે શબ્દમાં જવાબ આપો. (કોઈપણ બે)</span><span style="color:#059669;">(૦૨ ગુણ)</span></div>
+      <div class="q-item"><span class="q-num">૧.</span> ૫૦ ને ૫ થી મળતી સંખ્યાના દશકના સ્થાને કયો અંક હશે? &nbsp;➔&nbsp; <span class="ans-blank"></span></div>
+      <div class="q-item"><span class="q-num">૨.</span> નેવું ને નવથી મળતી સંખ્યાના એકમના સ્થાને કયો અંક હશે? &nbsp;➔&nbsp; <span class="ans-blank"></span></div>
+      <div class="q-item"><span class="q-num">૩.</span> મારી સંખ્યાના નામમાં ચાર અક્ષર છે, મારા દશક અને એકમના અંક બે અક્ષરના છે. હું ૫૦ ની ખૂબ નજીક છું. હું કોણ? &nbsp;➔&nbsp; <span class="ans-blank"></span></div>
+
+      <div class="sub-q-header"><span>(B) ખરાં કે ખોટાં તે જણાવો. (કોઈપણ ત્રણ)</span><span style="color:#059669;">(૦૩ ગુણ)</span></div>
+      <div class="q-item"><span class="q-num">૧.</span> ૨૧ ત્રણ અક્ષરના નામવાળી સંખ્યા છે. <span class="box-bracket"></span></div>
+      <div class="q-item"><span class="q-num">૨.</span> ૩૦ અને ૩ એટલે 33. <span class="box-bracket"></span></div>
+      <div class="q-item"><span class="q-num">૩.</span> ૨૪ એટલે ૪૦ ને ૨. <span class="box-bracket"></span></div>
+      <div class="q-item"><span class="q-num">૪.</span> ૧ દસ અને ૩ એકત્રીસ થાય. <span class="box-bracket"></span></div>
+
+      <div class="sub-q-header"><span>(C) આપેલી સંખ્યાઓનું વર્ગીકરણ કરો.</span><span style="color:#059669;">(૦૫ ગુણ)</span></div>
+      <div class="chips-wrap">
+        <span class="chip">૧૫</span> <span class="chip">૧૮</span> <span class="chip">૨૦</span> <span class="chip">૨૨</span> <span class="chip">૩૫</span> <span class="chip">૮૦</span> <span class="chip">૯૩</span> <span class="chip">૫૦</span> <span class="chip">૧૩</span> <span class="chip">૩૪</span>
+      </div>
+      <div class="q-item"><strong>• બે અક્ષરના નામવાળી સંખ્યા:</strong> <span class="ans-blank" style="min-width:240px;"></span></div>
+      <div class="q-item"><strong>• ત્રણ અક્ષરના નામવાળી સંખ્યા:</strong> <span class="ans-blank" style="min-width:240px;"></span></div>
+
+      <div class="sub-q-header" style="margin-top:6px;"><span>(D) ઉખાણાનો જવાબ લખો. (કોઈપણ એક)</span><span style="color:#059669;">(૦૨ ગુણ)</span></div>
+      <div class="q-item"><span class="q-num">૧.</span> ત્રણ અક્ષરના નામવાળી, પચાસ કરતાં મોટી અને પંચાવન કરતાં નાની, એકમના સ્થાને ચાર હોય તેવી સંખ્યા કઈ? &nbsp;➔&nbsp; <span class="ans-blank"></span></div>
+      <div class="q-item"><span class="q-num">૨.</span> ૯૯ કરતાં નાની અને ૮૦ કરતાં મોટી, બે અક્ષરના નામવાળી, દશકના સ્થાને નવવાળી સંખ્યાઓ કઈ? &nbsp;➔&nbsp; <span class="ans-blank"></span></div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="q-section">
+      <div class="main-q-header">
+        <span>પ્રશ્ન ૨. માગ્યા મુજબ જવાબ આપો. (પ્રકરણ ૨: રમકડાંની રમતનો આનંદ)</span>
+        <span class="marks-badge">૧૩ ગુણ</span>
+      </div>
+      <div class="lo-tag">[CG-2: દ્વિ અને ત્રિપરિમાણીય આકારોને ઓળખે છે અને વર્ણવે છે.]</div>
+
+      <div class="sub-q-header"><span>(A) સાચો વિકલ્પ પસંદ કરો. (MCQ) (કોઈપણ ત્રણ)</span><span style="color:#059669;">(૦૩ ગુણ)</span></div>
+      <div class="q-item"><span class="q-num">૧.</span> પાસામાં કુલ કેટલી સપાટી હોય છે?
+        <div class="options-grid four-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> ૪</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> ૬</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> ૮</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> ૧૨</div>
+        </div>
+      </div>
+      <div class="q-item"><span class="q-num">૨.</span> લંબઘનને કેટલી ધાર હોય છે?
+        <div class="options-grid four-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> ૮</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> ૧૦</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> ૧૨</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> ૬</div>
+        </div>
+      </div>
+      <div class="q-item"><span class="q-num">૩.</span> ઈંટનો આકાર કેવો હોય છે?
+        <div class="options-grid four-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> શંકુ</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> નળાકાર</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> લંબઘન</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> ગોળો</div>
+        </div>
+      </div>
+      <div class="q-item"><span class="q-num">૪.</span> કયો આકાર સંપૂર્ણ વક્ર છે?
+        <div class="options-grid four-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> શંકુ</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> નળાકાર</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> ગોળો</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> લંબઘન</div>
+        </div>
+      </div>
+
+      <div class="sub-q-header"><span>(B) કૌંસમાંથી યોગ્ય શબ્દ પસંદ કરી ખાલી જગ્યા પૂરો. (કોઈપણ ત્રણ)</span><span style="color:#059669;">(૦૩ ગુણ)</span></div>
+      <div class="q-item"><span class="q-num">૧.</span> સમઘનની બધી સપાટીઓના માપ ________ હોય છે. (સરખા, જુદા જુદા)</div>
+      <div class="q-item"><span class="q-num">૨.</span> નળાકાર ડબ્બાને આડો રાખતા તે ________ શકે છે. (સરકી, ગબડી)</div>
+      <div class="q-item"><span class="q-num">૩.</span> ગોળાને એકપણ ________ નથી. (સપાટી, ખૂણો)</div>
+      <div class="q-item"><span class="q-num">૪.</span> રમકડાની ગાડીના પૈડાં ________ આકારના હોય છે. (ચોરસ, નળાકાર)</div>
+
+      <div class="sub-q-header"><span>(C) યોગ્ય જોડકાં જોડો.</span><span style="color:#059669;">(૦૪ ગુણ)</span></div>
+      <table class="match-table">
+        <thead>
+          <tr><th style="width:40%;">વિભાગ – અ</th><th style="width:40%;">વિભાગ – બ</th><th style="width:20%;">ઉત્તર</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>૧. સમઘન</td><td>(A) બે વર્તુળ ધાર</td><td>૧ ➔ ( &nbsp;&nbsp; )</td></tr>
+          <tr><td>૨. નળાકાર</td><td>(B) બધી સપાટી સમાન</td><td>૨ ➔ ( &nbsp;&nbsp; )</td></tr>
+          <tr><td>૩. શંકુ</td><td>(C) ઈંટ જેવો આકાર</td><td>૩ ➔ ( &nbsp;&nbsp; )</td></tr>
+          <tr><td>૪. લંબઘન</td><td>(D) અણીદાર ટોચ</td><td>૪ ➔ ( &nbsp;&nbsp; )</td></tr>
+        </tbody>
+      </table>
+
+      <div class="sub-q-header"><span>(D) ટૂંકા પ્રશ્નોના જવાબ આપો. (કોઈપણ ત્રણ)</span><span style="color:#059669;">(૦૩ ગુણ)</span></div>
+      <div class="q-item"><span class="q-num">૧.</span> ગોળાનું એક ઉદાહરણ આપો: <span class="ans-blank"></span></div>
+      <div class="q-item"><span class="q-num">૨.</span> પાસામાં કેટલી બાજુઓ હોય? <span class="ans-blank"></span></div>
+      <div class="q-item"><span class="q-num">૩.</span> કઈ વસ્તુ ગબડી શકે? બે ઉદાહરણ આપો: <span class="ans-blank"></span></div>
+      <div class="q-item"><span class="q-num">૪.</span> કઈ વસ્તુ સરકી શકે? બે ઉદાહરણ આપો: <span class="ans-blank"></span></div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="q-section">
+      <div class="main-q-header">
+        <span>પ્રશ્ન ૩. માગ્યા મુજબ જવાબ આપો. (પ્રકરણ ૩: બેવડી સદી)</span>
+        <span class="marks-badge">૧૫ ગુણ</span>
+      </div>
+      <div class="lo-tag">[CG-4: પૂર્ણ સંખ્યા પર ગાણિતિક પ્રક્રિયાઓ અને કોયડા ઉકેલે છે.]</div>
+
+      <div class="sub-q-header"><span>(A) સાચો વિકલ્પ પસંદ કરો. (MCQ) (કોઈપણ પાંચ)</span><span style="color:#059669;">(૦૫ ગુણ)</span></div>
+      <div class="q-item"><span class="q-num">૧.</span> ૬૦ અને ______ મળીને ૧૦૦ થાય.
+        <div class="options-grid four-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> ૯૦</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> ૧૦૦</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> ૪૦</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> ૫૦</div>
+        </div>
+      </div>
+      <div class="q-item"><span class="q-num">૨.</span> ૯૯ કરતા એક વધુ એટલે કેટલાં?
+        <div class="options-grid four-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> ૯૮</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> ૧૦૦</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> ૧૦૧</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> ૯૭</div>
+        </div>
+      </div>
+      <div class="q-item"><span class="q-num">૩.</span> ૧૦૦ થી એક વધુ સંખ્યા કઈ છે?
+        <div class="options-grid four-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> ૧૦૧</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> ૧૦૩</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> ૧૦૨</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> ૧૦૪</div>
+        </div>
+      </div>
+      <div class="q-item"><span class="q-num">૪.</span> 'એકસો નવ' ને અંકમાં કેવી રીતે લખાય?
+        <div class="options-grid four-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> ૧૦૯</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> ૧૧૯</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> ૧૯૦</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> ૧૯૯</div>
+        </div>
+      </div>
+      <div class="q-item"><span class="q-num">૫.</span> ૧૦૫ ને શબ્દોમાં કઈ રીતે લખાય?
+        <div class="options-grid two-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> એકસો પાંચ</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> દસ પાંચ</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> એકસો પચીસ</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> એકસો પંદર</div>
+        </div>
+      </div>
+      <div class="q-item"><span class="q-num">૬.</span> ૧૪૯ થી ૧ ઓછી સંખ્યા કઈ છે?
+        <div class="options-grid four-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> ૧૪૮</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> ૧૫૨</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> ૧૫૧</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> ૫૦</div>
+        </div>
+      </div>
+
+      <div class="sub-q-header"><span>(B) મને ઓળખો. હું કોણ છું? (કોઈપણ ત્રણ)</span><span style="color:#059669;">(૦૩ ગુણ)</span></div>
+      <div class="q-item"><span class="q-num">૧.</span> હું ત્રણ અંકની સૌથી નાની સંખ્યા છું. &nbsp;➔&nbsp; <span class="ans-blank"></span></div>
+      <div class="q-item"><span class="q-num">૨.</span> મારામાં ૧ ઉમેરતાં બેવડી સદી થાય. &nbsp;➔&nbsp; <span class="ans-blank"></span></div>
+      <div class="q-item"><span class="q-num">૩.</span> હું દશકના સ્થાને ૨ હોય તેવી બે અંકની સૌથી મોટી સંખ્યા છું. &nbsp;➔&nbsp; <span class="ans-blank"></span></div>
+      <div class="q-item"><span class="q-num">૪.</span> હું ૧૨૧ થી ૧૩૦ વચ્ચેની સૌથી મોટી સંખ્યા છું. &nbsp;➔&nbsp; <span class="ans-blank"></span></div>
+
+      <div class="sub-q-header"><span>(C) નીચેની સંખ્યાઓને શબ્દોમાં લખો. (કોઈપણ બે)</span><span style="color:#059669;">(૦૨ ગુણ)</span></div>
+      <div class="q-item"><span class="q-num">૧.</span> ૧૧૫ : <span class="ans-blank" style="min-width:200px;"></span></div>
+      <div class="q-item"><span class="q-num">૨.</span> ૧૪૭ : <span class="ans-blank" style="min-width:200px;"></span></div>
+      <div class="q-item"><span class="q-num">૩.</span> ૨૦૦ : <span class="ans-blank" style="min-width:200px;"></span></div>
+
+      <div class="sub-q-header"><span>(D) શબ્દોમાં લખેલી સંખ્યાઓને અંકમાં લખો. (કોઈપણ બે)</span><span style="color:#059669;">(૦૨ ગુણ)</span></div>
+      <div class="q-item"><span class="q-num">૧.</span> એકસો બાર : <span class="ans-blank"></span></div>
+      <div class="q-item"><span class="q-num">૨.</span> એકસો બત્રીસ : <span class="ans-blank"></span></div>
+      <div class="q-item"><span class="q-num">૩.</span> એકસો નેવું : <span class="ans-blank"></span></div>
+
+      <div class="sub-q-header"><span>(E) સંખ્યારેખાનો ઉપયોગ કરી પ્રશ્નનો જવાબ આપો. (કોઈપણ એક)</span><span style="color:#059669;">(૦૩ ગુણ)</span></div>
+      <div class="q-item"><span class="q-num">૧.</span> નીચે આપેલી સંખ્યારેખા પર આપેલી સંખ્યાઓ દર્શાવો: ૧૪૦, ૧૧૦, ૧૨૦, ૧૦૦, ૧૩૦</div>
+      <div style="margin:5px 0;">
+        <svg width="100%" height="45" viewBox="0 0 500 45" style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:4px;">
+          <line x1="20" y1="25" x2="480" y2="25" stroke="#1e3a8a" stroke-width="2" />
+          <circle cx="50" cy="25" r="4" fill="#2563eb"/><text x="40" y="40" font-size="11" fill="#334155">૧૦૦</text>
+          <circle cx="140" cy="25" r="4" fill="#2563eb"/><text x="130" y="40" font-size="11" fill="#334155">૧૧૦</text>
+          <circle cx="230" cy="25" r="4" fill="#2563eb"/><text x="220" y="40" font-size="11" fill="#334155">૧૨૦</text>
+          <circle cx="320" cy="25" r="4" fill="#2563eb"/><text x="310" y="40" font-size="11" fill="#334155">૧૩૦</text>
+          <circle cx="410" cy="25" r="4" fill="#2563eb"/><text x="400" y="40" font-size="11" fill="#334155">૧૪૦</text>
+        </svg>
+      </div>
+      <div class="q-item"><span class="q-num">૨.</span> સંખ્યારેખા પર પાંચ(૫)ના કૂદકા દોરો અને ખાલી જગ્યામાં ખૂટતી સંખ્યા લખો:<br>
+        <strong>૧૦૦ ➔ ૧૦૫ ➔ <span class="ans-blank" style="min-width:80px;"></span> ➔ <span class="ans-blank" style="min-width:80px;"></span> ➔ ૧૨૦</strong>
+      </div>
+    </div>
+
+    <div class="footer-note">સૌજન્ય: પરબતભાઇ કરમુર શ્રી કોરાડા વાડી પ્રા. શાળા</div>
+  </div>
+
+  <!-- ==================== 3. EVS PAPER ==================== -->
+  <div class="paper-container" id="paper-evs">
+    <div class="header-box">
+      <div class="school-name-target" contenteditable="true">શ્રી કોરાડા વાડી પ્રાથમિક શાળા</div>
+      <div class="exam-title">ત્રિમાસિક કસોટી - પ્રથમ સત્ર (૨૦૨૬-૨૭)</div>
+      <table class="info-table">
+        <tr>
+          <td class="lbl">ધોરણ:</td><td>૩ (ત્રણ)</td>
+          <td class="lbl">વિષય:</td><td>પર્યાવરણ (આસપાસ)</td>
+          <td class="lbl">કુલ ગુણ:</td><td>૪૦</td>
+        </tr>
+      </table>
+      <div class="student-row">
+        <div style="flex:1; display:flex; align-items:center; gap:6px;">
+          <span>વિદ્યાર્થીનું નામ:</span><div class="dotted-line"></div>
+        </div>
+        <div style="width:130px; display:flex; align-items:center; gap:6px;">
+          <span>રોલ નં:</span><div class="dotted-line"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q1 -->
+    <div class="q-section">
+      <div class="main-q-header">
+        <span>પ્રશ્ન ૧. (અ) નીચે આપેલા વિકલ્પોમાંથી યોગ્ય વિકલ્પ પસંદ કરો. (MCQ)</span>
+        <span class="marks-badge">૧૦ ગુણ</span>
+      </div>
+      <div class="lo-tag">[C-1.2: કુટુંબ અને સમુદાયમાં સંબંધો તથા સામાજિક પરંપરાઓનું વર્ણન કરે છે.]</div>
+
+      <div class="q-item"><span class="q-num">૧.</span> મીના તેની દાદીને મદદ કરે છે. આ વાક્ય શું દર્શાવે છે?
+        <div class="options-grid four-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> યોગ્ય વર્તન</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> અયોગ્ય વર્તન</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> ગુસ્સો</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> ડર</div>
+        </div>
+      </div>
+      <div class="q-item"><span class="q-num">૨.</span> મેળામાં અલગ-અલગ સમાજના લોકો એકઠા થાય છે, ત્યારે તેમની વચ્ચે કેવો સંબંધ સ્થાપિત થાય છે?
+        <div class="options-grid two-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> વેરભાવ</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> સામાજિક સમરસતા</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> દુશ્મનાવટ</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> એકબીજાની નકલ કરવાનો</div>
+        </div>
+      </div>
+      <div class="q-item"><span class="q-num">૩.</span> કુટુંબમાંથી આપણને શીખવા મળતા સારા ગુણો પૈકીની કઈ જોડ સાચી નથી?
+        <div class="options-grid two-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> વડીલો – આદર</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> ભાઈ-બહેન – મદદ</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> માતા-પિતા – પ્રેમ</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> કુટુંબના સભ્યો – ઝઘડા કરવા</div>
+        </div>
+      </div>
+      <div class="q-item"><span class="q-num">૪.</span> ઘરમાં કોઈ મહત્વનો નિર્ણય લેવાનો હોય તે વખતે કુટુંબના સભ્યોની સાચી જવાબદારી શું હોવી જોઈએ?
+        <div class="options-grid two-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> માત્ર વડીલો નિર્ણય લે</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> બધા સભ્યો સાથે મળી ચર્ચા કરે</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> પડોશીઓ પૂછે</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> કોઈ એક સભ્ય માને</div>
+        </div>
+      </div>
+      <div class="q-item"><span class="q-num">૫.</span> તમારી શેરીમાં કોઈ ભૂખ્યું પ્રાણી આવે ત્યારે તેની સાથે કેવું વર્તન કરવું જોઈએ?
+        <div class="options-grid two-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> લાકડીથી મારવું</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> રોટલી કે ખાવાનું આપવું</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> ઘરમાં જતું રહેવું</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> મોટેથી બૂમો પાડવી</div>
+        </div>
+      </div>
+      <div class="q-item"><span class="q-num">૬.</span> કુટુંબના સભ્યો સાથે મળીને ઘરનાં કામ કરે છે ત્યારે તેમાંથી આપણને શું શીખવા મળે છે?
+        <div class="options-grid four-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> સહકારની ભાવના</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> આળસ</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> ગુસ્સો</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> ઝઘડો</div>
+        </div>
+      </div>
+      <div class="q-item"><span class="q-num">૭.</span> રવિવારે કે રજાના દિવસે કુટુંબના બધા સભ્યો સાથે મળીને રમતો રમે તો તેનાથી કયો લાભ થાય?
+        <div class="options-grid four-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> પરસ્પર પ્રેમ વધે</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> સમય બગડે</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> એકલતા લાગે</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> કંટાળો આવે</div>
+        </div>
+      </div>
+      <div class="q-item"><span class="q-num">૮.</span> મેળામાં કોઈ કલાકાર પીપૂડી બનાવીને વેચે છે. આ કલા શું સૂચવે છે?
+        <div class="options-grid two-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> પ્રકૃતિનો ઉપયોગ</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> પ્લાસ્ટિકનો ઉપયોગ</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> જંગલોનો નાશ</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> કચરો કરવો</div>
+        </div>
+      </div>
+      <div class="q-item"><span class="q-num">૯.</span> ઘરમાં પાળવામાં આવતાં પ્રાણીઓ વિશે કયું વિધાન સાચું નથી?
+        <div class="options-grid two-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> ઘરની ચોકી કરે છે</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> દૂધ આપે છે</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> પ્રેમની જરૂર છે</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> તેમની સાથે ખરાબ વર્તન કરવું</div>
+        </div>
+      </div>
+      <div class="q-item"><span class="q-num">૧૦.</span> ઘરમાં મમ્મી અને પપ્પા એકબીજાને કામમાં મદદ કરે છે. આ બાબત શું દર્શાવે છે?
+        <div class="options-grid two-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> સ્પર્ધા કરવી</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> પરસ્પર સહકાર અને સમાનતા</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> ભેદભાવ રાખવો</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> મદદરૂપ ન બનવું</div>
+        </div>
+      </div>
+
+      <div class="sub-q-header" style="margin-top:6px;"><span>(બ) યોગ્ય શબ્દ પસંદ કરી ખાલી જગ્યા પૂરો. (કોઈપણ પાંચ)</span><span style="color:#059669;">(૦૫ ગુણ)</span></div>
+      <div class="lo-tag">[C-1.3: અર્થપૂર્ણ અને સુસંગત રીતે વાતચીત કરે છે.]</div>
+      <div class="q-item"><span class="q-num">૧.</span> જે કુટુંબમાં માત્ર મમ્મી-પપ્પા અને તેમનાં બાળકો જ રહેતાં હોય તેને ________________ કુટુંબ કહેવાય. (નાનું / મોટું)</div>
+      <div class="q-item"><span class="q-num">૨.</span> બાળક માટે તેનું કુટુંબ એ તેના જીવનની _________________ શાળા છે. (પ્રથમ / છેલ્લી)</div>
+      <div class="q-item"><span class="q-num">૩.</span> મેળામાં અચાનક આગની ઘટના બને છે તો તમે __________________ ને બોલાવી આગ ઓલવવા પ્રયત્ન કરશો. (અગ્નિશામક વાહન / પોલીસ)</div>
+      <div class="q-item"><span class="q-num">૪.</span> ઘરના વડીલોને માન આપવું અને તેમની મદદ કરવી આપણી ________________ છે. (ફરજ / મજબૂરી)</div>
+      <div class="q-item"><span class="q-num">૫.</span> મેળામાં અકસ્માત થાય ત્યારે સૌ પ્રથમ ________________ નંબર પર ફોન કરી ઈમરજન્સી સગવડ મેળવવી જોઈએ. (108 / 100)</div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="q-section">
+      <div class="main-q-header">
+        <span>પ્રશ્ન ૨. ખરાં-ખોટાં, મને ઓળખો અને વાક્ય સુધારો.</span>
+        <span class="marks-badge">૧૦ ગુણ</span>
+      </div>
+
+      <div class="sub-q-header"><span>(અ) આપેલ વિધાનોની સામે ખરાં (✓) કે ખોટાં (×) ની નિશાની કરો.</span><span style="color:#059669;">(૦૪ ગુણ)</span></div>
+      <div class="lo-tag">[C-3.2: કટોકટીની પરિસ્થિતિઓની તૈયારી સમજે છે.]</div>
+      <div class="q-item"><span class="q-num">૧.</span> આગ લાગે ત્યારે તરત જ દોડાદોડ કરી મૂકવી જોઈએ. <span class="box-bracket"></span></div>
+      <div class="q-item"><span class="q-num">૨.</span> બાળક ખોવાઈ જાય તો રડવાને બદલે 'ખોવાયેલ અને મળેલ કેન્દ્ર' પર જવું જોઈએ. <span class="box-bracket"></span></div>
+      <div class="q-item"><span class="q-num">૩.</span> અકસ્માત સ્થળે ભીડ ભેગી કરી દેવી જોઈએ. <span class="box-bracket"></span></div>
+      <div class="q-item"><span class="q-num">૪.</span> ચકડોળમાં બેસતી વખતે સુરક્ષા પટ્ટો બાંધવો જરૂરી નથી. <span class="box-bracket"></span></div>
+
+      <div class="sub-q-header"><span>(બ) મને ઓળખો.</span><span style="color:#059669;">(૦૩ ગુણ)</span></div>
+      <div class="lo-tag">[C-2.1: જાહેર સુવિધાઓ અને વાહન વ્યવહાર સમજે છે.]</div>
+      <div class="q-item"><span class="q-num">૧.</span> હું માંદા કે ઈજાગ્રસ્ત લોકોને હોસ્પિટલ પહોંચાડતું વાહન છું. &nbsp;➔&nbsp; <span class="ans-blank"></span></div>
+      <div class="q-item"><span class="q-num">૨.</span> હું આગ લાગવાની સ્થિતિમાં આગ બુઝાવવા ઉપયોગી વાહન છું. &nbsp;➔&nbsp; <span class="ans-blank"></span></div>
+      <div class="q-item"><span class="q-num">૩.</span> હું મેળામાં શાંતિ અને સુરક્ષા જાળવું છું. &nbsp;➔&nbsp; <span class="ans-blank"></span></div>
+
+      <div class="sub-q-header"><span>(ક) ખોટો શબ્દ છેકી વાક્ય સાચું બનાવો.</span><span style="color:#059669;">(૦૩ ગુણ)</span></div>
+      <div class="lo-tag">[C-4.7: સાચા વાક્યો બનાવે છે.]</div>
+      <div class="q-item"><span class="q-num">૧.</span> મેળામાં <strong>સલામત / અસલામત</strong> ચકડોળમાં બેસવું.</div>
+      <div class="q-item"><span class="q-num">૨.</span> આપણે પડોશીઓ સાથે <strong>સારો / ખરાબ</strong> વ્યવહાર રાખવો જોઈએ.</div>
+      <div class="q-item"><span class="q-num">૩.</span> મેળામાં કચરો <strong>કચરાપેટીમાં / રસ્તા પર</strong> નાખવો જોઈએ.</div>
+    </div>
+
+    <!-- Q3 & Q4 -->
+    <div class="q-section">
+      <div class="main-q-header">
+        <span>પ્રશ્ન ૩. જોડકાં અને એક વાક્યમાં ઉત્તર.</span>
+        <span class="marks-badge">૦૭ ગુણ</span>
+      </div>
+      <div class="sub-q-header"><span>(અ) યોગ્ય જોડકાં જોડો :</span><span style="color:#059669;">(૦૪ ગુણ)</span></div>
+      <div class="lo-tag">[C-2.2: સંબંધો અને વ્યવસાયોને ઓળખે છે.]</div>
+      <table class="match-table">
+        <thead>
+          <tr><th style="width:40%;">વિભાગ – અ (સંબંધ)</th><th style="width:40%;">વિભાગ – બ (ઓળખ)</th><th style="width:20%;">ઉત્તર</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>૧. પપ્પાના પપ્પા</td><td>અ. મામા</td><td>૧ ➔ ( &nbsp;&nbsp; )</td></tr>
+          <tr><td>૨. મમ્મીના ભાઈ</td><td>બ. માસી</td><td>૨ ➔ ( &nbsp;&nbsp; )</td></tr>
+          <tr><td>૩. મમ્મીની બહેન</td><td>ક. દાદા</td><td>૩ ➔ ( &nbsp;&nbsp; )</td></tr>
+          <tr><td>૪. પપ્પાના નાના ભાઈ</td><td>ડ. કાકા</td><td>૪ ➔ ( &nbsp;&nbsp; )</td></tr>
+        </tbody>
+      </table>
+
+      <div class="sub-q-header"><span>(બ) આપેલા પ્રશ્નોના જવાબ એક વાક્યમાં આપો. (કોઈપણ ત્રણ)</span><span style="color:#059669;">(૦૩ ગુણ)</span></div>
+      <div class="lo-tag">[C-1.4: પ્રશ્નોના ટૂંકા જવાબ આપે છે.]</div>
+      <div class="q-item"><span class="q-num">૧.</span> મેળામાં તમને કયા મનોરંજનના સાધનો જોવા મળે છે?</div><div class="ans-line"></div>
+      <div class="q-item"><span class="q-num">૨.</span> 108 ની સેવા ક્યારે ઉપયોગી થાય છે?</div><div class="ans-line"></div>
+      <div class="q-item"><span class="q-num">૩.</span> નાનું (વિભક્ત) કુટુંબ કોને કહેવાય?</div><div class="ans-line"></div>
+      <div class="q-item"><span class="q-num">૪.</span> તમે મેળામાંથી કઈ વસ્તુઓની ખરીદી કરશો?</div><div class="ans-line"></div>
+
+      <div class="main-q-header" style="margin-top:8px;">
+        <span>પ્રશ્ન ૪. ટૂંક જવાબી અને સવિસ્તાર પ્રશ્નો.</span>
+        <span class="marks-badge">૦૮ ગુણ</span>
+      </div>
+      <div class="sub-q-header"><span>(અ) આપેલા પ્રશ્નોના જવાબ બે-ત્રણ વાક્યમાં આપો. (કોઈપણ બે)</span><span style="color:#059669;">(૦૪ ગુણ)</span></div>
+      <div class="lo-tag">[C-5.1: કુટુંબ, શાળા અને સમુદાયના કાર્યોનું વર્ણન કરે છે.]</div>
+      <div class="q-item"><span class="q-num">૧.</span> જો ઘરમાં બધું જ કામ મમ્મી એકલા જ કરે અને બાકીના સભ્યો મદદ ન કરે તો શું થાય?</div><div class="ans-line"></div>
+      <div class="q-item"><span class="q-num">૨.</span> મેળામાં અકસ્માત થાય કે કોઈ બાળક ખોવાઈ જાય ત્યારે સ્વયંસેવકો કેવી રીતે મદદ કરે છે?</div><div class="ans-line"></div>
+      <div class="q-item"><span class="q-num">૩.</span> વરસાદના દિવસોમાં તમે ઘરમાં રહીને કઈ કઈ રમતો રમો છો?</div><div class="ans-line"></div>
+
+      <div class="sub-q-header"><span>(બ) સવિસ્તાર જવાબ આપો. (કોઈપણ એક)</span><span style="color:#059669;">(૦૪ ગુણ)</span></div>
+      <div class="lo-tag">[C-1.2: કુટુંબમાં પરસ્પર સહકાર વિશે વિસ્તારથી વર્ણન કરે છે.]</div>
+      <div class="q-item"><strong>૧.</strong> "કુટુંબ એ બાળકની પ્રથમ શાળા છે." - આ વિધાનને તમારા શબ્દોમાં સમજાવો. &nbsp;&nbsp;<strong>અથવા</strong>&nbsp;&nbsp; <strong>૨.</strong> મેળામાં અચાનક કોઈ મુશ્કેલી આવી પડે (જેમ કે આગ લાગવી) તો લોકોને બચાવવા માટે કયા કયા ઉપાયો કરવામાં આવે છે?</div>
+      <div class="ans-line"></div><div class="ans-line"></div>
+    </div>
+
+    <div class="footer-note">સૌજન્ય: પરબતભાઇ કરમુર શ્રી કોરાડા વાડી પ્રા. શાળા</div>
+  </div>
+
+  <!-- ==================== 4. ENGLISH PAPER ==================== -->
+  <div class="paper-container" id="paper-english">
+    <div class="header-box">
+      <div class="school-name-target" contenteditable="true">શ્રી કોરાડા વાડી પ્રાથમિક શાળા</div>
+      <div class="exam-title">ત્રિમાસિક કસોટી - પ્રથમ સત્ર (૨૦૨૬-૨૭)</div>
+      <table class="info-table">
+        <tr>
+          <td class="lbl">ધોરણ:</td><td>૩ (ત્રણ)</td>
+          <td class="lbl">વિષય:</td><td>અંગ્રેજી (English)</td>
+          <td class="lbl">કુલ ગુણ:</td><td>૪૦</td>
+        </tr>
+      </table>
+      <div class="student-row">
+        <div style="flex:1; display:flex; align-items:center; gap:6px;">
+          <span>વિદ્યાર્થીનું નામ:</span><div class="dotted-line"></div>
+        </div>
+        <div style="width:130px; display:flex; align-items:center; gap:6px;">
+          <span>રોલ નં:</span><div class="dotted-line"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q1 -->
+    <div class="q-section english">
+      <div class="main-q-header">
+        <span>Q-1. Choose the correct option. (MCQ)</span>
+        <span class="marks-badge">05 Marks</span>
+      </div>
+      <div class="lo-tag">[E303: Responds to short, simple instructions in familiar situations.]</div>
+
+      <div class="q-item"><span class="q-num">1.</span> After prayer, the teacher comes into the class. What will you say?
+        <div class="options-grid two-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> Good night, sir!</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> Good evening, sir!</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> Good morning, sir!</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> Open your lunchbox</div>
+        </div>
+      </div>
+      <div class="q-item"><span class="q-num">2.</span> It is dark in the class. What should you do?
+        <div class="options-grid two-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> Turn on the fan</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> Switch on the light</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> Close the window</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> Clean the floor</div>
+        </div>
+      </div>
+      <div class="q-item"><span class="q-num">3.</span> Your hands are dirty. What will your mother say?
+        <div class="options-grid two-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> Brush your teeth</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> Wash your hands</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> Comb your hair</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> Shut the door</div>
+        </div>
+      </div>
+      <div class="q-item"><span class="q-num">4.</span> You want to enter the principal's room. What do you say?
+        <div class="options-grid two-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> May I go out?</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> May I come in?</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> Start drawing a picture</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> Go to drink water</div>
+        </div>
+      </div>
+      <div class="q-item"><span class="q-num">5.</span> Your friend is talking too loudly in the library. What will you tell him?
+        <div class="options-grid two-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> Please Speak louder</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> Please Speak softly</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> Sing a song</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> Dance now</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="q-section english">
+      <div class="main-q-header">
+        <span>Q-2. Numbers 51 to 100 in Words. (MCQ)</span>
+        <span class="marks-badge">05 Marks</span>
+      </div>
+      <div class="lo-tag">[E307: Reads and writes numbers from 51 to 100 in English.]</div>
+
+      <div class="q-item"><span class="q-num">1.</span> fifty + one = _____________
+        <div class="options-grid four-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> 55</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> 50</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> 51</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> 15</div>
+        </div>
+      </div>
+      <div class="q-item"><span class="q-num">2.</span> fifty-four = _____________
+        <div class="options-grid four-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> 54</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> 45</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> 55</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> 58</div>
+        </div>
+      </div>
+      <div class="q-item"><span class="q-num">3.</span> fifty-one, fifty-two, _____________, fifty-four.
+        <div class="options-grid four-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> fifty-five</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> fifty-three</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> fifty-thri</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> fifty-six</div>
+        </div>
+      </div>
+      <div class="q-item"><span class="q-num">4.</span> 56 + 2 = __________
+        <div class="options-grid four-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> fifty-two</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> fifty-eight</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> fifty-seven</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> fifty-six</div>
+        </div>
+      </div>
+      <div class="q-item"><span class="q-num">5.</span> add fifty and nine = __________
+        <div class="options-grid four-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> 54</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> 55</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> 59</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> 53</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="q-section english">
+      <div class="main-q-header">
+        <span>Q-3. Story Comprehension & Character Questions.</span>
+        <span class="marks-badge">10 Marks</span>
+      </div>
+
+      <div class="sub-q-header"><span>(A) Answer the following very short questions.</span><span style="color:#059669;">(05 Marks)</span></div>
+      <div class="lo-tag">[E308: Talks about characters from favourite stories.]</div>
+      <div class="q-item"><span class="q-num">1.</span> Chhota Bheem has a ______. (A) book &nbsp;&nbsp; (B) ball &nbsp;&nbsp; (C) gada &nbsp;&nbsp; (D) bag &nbsp;➔&nbsp; <span class="ans-blank"></span></div>
+      <div class="q-item"><span class="q-num">2.</span> Chhota Bheem is ______. (A) strong &nbsp;&nbsp; (B) weak &nbsp;&nbsp; (C) sad &nbsp;&nbsp; (D) tired &nbsp;➔&nbsp; <span class="ans-blank"></span></div>
+      <div style="font-weight:600; margin:4px 0 2px;">Write True or False:</div>
+      <div class="q-item"><span class="q-num">3.</span> Tortoise and rabbit were friends. [ <span class="ans-blank" style="min-width:60px;"></span> ]</div>
+      <div class="q-item"><span class="q-num">4.</span> The rabbit walked very slowly. [ <span class="ans-blank" style="min-width:60px;"></span> ]</div>
+      <div class="q-item"><span class="q-num">5.</span> The tortoise won the race. [ <span class="ans-blank" style="min-width:60px;"></span> ]</div>
+
+      <div class="sub-q-header" style="margin-top:6px;"><span>(B) Read the story carefully and answer the questions.</span><span style="color:#059669;">(05 Marks)</span></div>
+      <div class="lo-tag">[E309: Listens to stories, understands words, and answers questions.]</div>
+      <div class="passage-box">
+        🌳 There was a big tree in a jungle. Many birds lived in it. They made nests in the tree. In one such nest, there were three baby birds – Jerry, Billy and Kiwi. Once their mother and father went in search of food for them. A big black snake came to them and said, ‘Yummy! You are my lunch today.’ Billy and Kiwi were scared and jumped out of the nest. Jerry cried loudly, “Cuckoo aunty, Parrot uncle, Crow uncle, please help us. This snake will eat us."
+      </div>
+      <div class="q-item"><span class="q-num">1.</span> What was there in the jungle?
+        <div class="options-grid four-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> river</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> big tree</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> pond</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> animal</div>
+        </div>
+      </div>
+      <div class="q-item"><span class="q-num">2.</span> Who lived in a big tree?
+        <div class="options-grid four-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> animal</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> monkey</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> birds</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> elephant</div>
+        </div>
+      </div>
+      <div class="q-item"><span class="q-num">3.</span> Who went in search of food?
+        <div class="options-grid two-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> mother and father</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> baby birds</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> snake</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> monkey</div>
+        </div>
+      </div>
+      <div class="q-item"><span class="q-num">4.</span> Who cried loudly?
+        <div class="options-grid four-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> tree</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> bird</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> Jerry</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> snake</div>
+        </div>
+      </div>
+      <div class="q-item"><span class="q-num">5.</span> Who will eat Billy and Kiwi?
+        <div class="options-grid four-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> bird</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> Jerry</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> snake</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> parrot</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="q-section english">
+      <div class="main-q-header">
+        <span>Q-4. Describing Words & Opposites.</span>
+        <span class="marks-badge">10 Marks</span>
+      </div>
+      <div class="lo-tag">[E314: Uses describing words (size, shape, colour, weight).]</div>
+
+      <div class="sub-q-header"><span>A. Choose the correct option.</span><span style="color:#059669;">(5 Marks)</span></div>
+      <div class="q-item"><span class="q-num">1.</span> An elephant is a ________ animal.
+        <div class="options-grid four-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> small</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> big</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> light</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> thin</div>
+        </div>
+      </div>
+      <div class="q-item"><span class="q-num">2.</span> What is the colour of an apple?
+        <div class="options-grid four-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> pink</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> blue</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> red</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> black</div>
+        </div>
+      </div>
+      <div class="q-item"><span class="q-num">3.</span> A feather is ________, but a gas cylinder is heavy.
+        <div class="options-grid four-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> big</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> fast</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> light</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> slow</div>
+        </div>
+      </div>
+      <div class="q-item"><span class="q-num">4.</span> Ice-cream is cold, but tea is ________.
+        <div class="options-grid four-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> hot</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> heavy</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> slow</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> young</div>
+        </div>
+      </div>
+      <div class="q-item"><span class="q-num">5.</span> A rabbit is fast, but a tortoise is ________.
+        <div class="options-grid four-col">
+          <div class="opt-item"><span class="opt-char">(A)</span> slow</div>
+          <div class="opt-item"><span class="opt-char">(B)</span> heavy</div>
+          <div class="opt-item"><span class="opt-char">(C)</span> big</div>
+          <div class="opt-item"><span class="opt-char">(D)</span> tall</div>
+        </div>
+      </div>
+
+      <div class="sub-q-header"><span>B. Match the word in Column A with its opposite in Column B.</span><span style="color:#059669;">(5 Marks)</span></div>
+      <table class="match-table">
+        <thead>
+          <tr><th style="width:40%;">Column A</th><th style="width:40%;">Column B</th><th style="width:20%;">Answer</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1. big</td><td>a. short</td><td>1 ➔ ( &nbsp;&nbsp; )</td></tr>
+          <tr><td>2. hot</td><td>b. small</td><td>2 ➔ ( &nbsp;&nbsp; )</td></tr>
+          <tr><td>3. tall</td><td>c. weak</td><td>3 ➔ ( &nbsp;&nbsp; )</td></tr>
+          <tr><td>4. strong</td><td>d. old</td><td>4 ➔ ( &nbsp;&nbsp; )</td></tr>
+          <tr><td>5. new</td><td>e. cold</td><td>5 ➔ ( &nbsp;&nbsp; )</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Q5 -->
+    <div class="q-section english">
+      <div class="main-q-header">
+        <span>Q-5. Paragraph Comprehension & Wh-Questions.</span>
+        <span class="marks-badge">10 Marks</span>
+      </div>
+      <div class="lo-tag">[E316: Answers Inversion and Wh-questions in writing.]</div>
+
+      <div class="sub-q-header"><span>A. Read the paragraph and answer the questions.</span><span style="color:#059669;">(5 Marks)</span></div>
+      <div class="passage-box">
+        🌻 This is a garden. There are 54 children playing in the garden. Joy and Ali are on the big swing. Rita and Uma are playing with a ball. Dev is on the slide. They are happy.
+      </div>
+      <div class="q-item"><span class="q-num">1.</span> Where are the children?</div><div class="ans-line"></div>
+      <div class="q-item"><span class="q-num">2.</span> Who is on the swing?</div><div class="ans-line"></div>
+      <div class="q-item"><span class="q-num">3.</span> How many children are there in the garden?</div><div class="ans-line"></div>
+      <div class="q-item"><span class="q-num">4.</span> Is Rita playing?</div><div class="ans-line"></div>
+      <div class="q-item"><span class="q-num">5.</span> Where is Dev?</div><div class="ans-line"></div>
+
+      <div class="sub-q-header" style="margin-top:6px;"><span>B. Fill in the blanks with the words given in brackets:</span><span style="color:#059669;">(5 Marks)</span></div>
+      <div class="chips-wrap">
+        <span class="chip">When</span> <span class="chip">Where</span> <span class="chip">How many</span> <span class="chip">What</span> <span class="chip">Who</span>
+      </div>
+      <div class="q-item"><span class="q-num">1.</span> __________ is the pen?</div>
+      <div class="q-item"><span class="q-num">2.</span> __________ is your brother?</div>
+      <div class="q-item"><span class="q-num">3.</span> __________ books do you have?</div>
+      <div class="q-item"><span class="q-num">4.</span> __________ is the colour of a rose?</div>
+      <div class="q-item"><span class="q-num">5.</span> __________ do we see the moon?</div>
+    </div>
+
+    <div class="footer-note">સૌજન્ય:પરબતભાઇ કરમુર શ્રી કોરાડા વાડી પ્રા. શાળા</div>
+  </div>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const globalInput = document.getElementById('globalSchoolInput');
+  const schoolTargets = document.querySelectorAll('.school-name-target');
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const papers = document.querySelectorAll('.paper-container');
+
+  // ૧. શાળાનું નામ લાઈવ સિન્ક
+  if (globalInput) {
+    globalInput.addEventListener('input', function(e) {
+      const val = e.target.value;
+      schoolTargets.forEach(function(t) { t.innerText = val; });
+    });
+  }
+
+  schoolTargets.forEach(function(target) {
+    target.addEventListener('input', function(e) {
+      const updated = e.target.innerText;
+      if (globalInput) globalInput.value = updated;
+      schoolTargets.forEach(function(other) {
+        if (other !== target) other.innerText = updated;
+      });
+    });
+  });
+
+  // ૨. ટેબ સ્વિચિંગ લોજિક
+  tabBtns.forEach(function(btn) {
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+      const subj = this.getAttribute('data-subject');
+      
+      tabBtns.forEach(function(b) { b.classList.remove('active'); });
+      this.classList.add('active');
+
+      papers.forEach(function(p) {
+        if (p.id === 'paper-' + subj) {
+          p.classList.add('active-paper');
+        } else {
+          p.classList.remove('active-paper');
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+});
+
+// ૩. સુધારેલું હાઈ-ક્વોલિટી PDF ડાઉનલોડ ફંક્શન (Fix for Gujarati Fonts & Direct Download)
+async function downloadCurrentPaperPDF() {
+  const activePaper = document.querySelector('.paper-container.active-paper');
+  if (!activePaper) return;
+
+  const activeTab = document.querySelector('.tab-btn.active');
+  const subj = activeTab ? activeTab.getAttribute('data-subject') : 'paper';
+  const schoolInput = document.getElementById('globalSchoolInput');
+  const schoolName = schoolInput ? schoolInput.value.trim() : '';
+
+  const subjectNames = {
+    'gujarati': 'ગુજરાતી',
+    'maths': 'ગણિત',
+    'evs': 'પર્યાવરણ',
+    'english': 'English'
+  };
+
+  const subjectTitle = subjectNames[subj] || subj;
+  let filename = `ધોરણ-૩_${subjectTitle}_પ્રશ્નપત્ર.pdf`;
+  if (schoolName) {
+    filename = `${schoolName}_ધોરણ-૩_${subjectTitle}.pdf`;
+  }
+
+  const btn = document.getElementById('btnDownloadPdf');
+  const originalHtml = btn.innerHTML;
+  btn.innerHTML = '<span>⏳</span> PDF તૈયાર થઈ રહી છે...';
+  btn.disabled = true;
+
+  try {
+    // ૧. ગૂગલ ફોન્ટ્સ સંપૂર્ણ લોડ થયાની ખાતરી કરો
+    if (document.fonts) {
+      await document.fonts.ready;
+    }
+
+    // ૨. htmlToImage વડે કેનવાસ બનાવો (SVG foreignObject વડે ગુજરાતી જોડાક્ષરો-માત્રાઓ અસલ ક્વોલિટીમાં રેન્ડર થાય છે)
+    const canvas = await htmlToImage.toCanvas(activePaper, {
+      pixelRatio: 2, // 2x સ્કેલિંગથી PDF એકદમ શાર્પ (HD) પ્રિન્ટ ક્વોલિટીવાળી બનશે
+      backgroundColor: '#ffffff',
+      cacheBust: true,
+      style: {
+        margin: '0',
+        transform: 'none',
+        boxShadow: 'none',
+        borderRadius: '0'
+      }
+    });
+
+    // ૩. jsPDF વડે A4 સાઈઝ મુજબ મલ્ટી-પેજ સ્લાઈસિંગ (Multi-page PDF)
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF('p', 'mm', 'a4');
+
+    const pageWidthMm = 210;
+    const pageHeightMm = 297;
+    const marginMm = 8; // 8mm માર્જિન
+    const printWidthMm = pageWidthMm - (2 * marginMm); // 194mm
+    const printHeightMm = pageHeightMm - (2 * marginMm); // 281mm
+
+    // કેનવાસ પિક્સેલ પ્રમાણે ૧ A4 પેજની ઊંચાઈ
+    const pageCanvasHeight = Math.floor((printHeightMm / printWidthMm) * canvas.width);
+    
+    let currentY = 0;
+    let pageIndex = 0;
+
+    while (currentY < canvas.height) {
+      if (pageIndex > 0) {
+        pdf.addPage();
+      }
+
+      const sliceHeight = Math.min(pageCanvasHeight, canvas.height - currentY);
+      
+      const pageCanvas = document.createElement('canvas');
+      pageCanvas.width = canvas.width;
+      pageCanvas.height = sliceHeight;
+
+      const ctx = pageCanvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, pageCanvas.width, pageCanvas.height);
+
+      ctx.drawImage(
+        canvas,
+        0, currentY, canvas.width, sliceHeight,
+        0, 0, canvas.width, sliceHeight
+      );
+
+      const sliceImgData = pageCanvas.toDataURL('image/jpeg', 0.96);
+      const sliceHeightMm = (sliceHeight * printWidthMm) / canvas.width;
+
+      pdf.addImage(sliceImgData, 'JPEG', marginMm, marginMm, printWidthMm, sliceHeightMm);
+
+      currentY += sliceHeight;
+      pageIndex++;
+    }
+
+    pdf.save(filename);
+
+  } catch (err) {
+    console.error('PDF Generation Error:', err);
+    alert('PDF ડાઉનલોડ કરવામાં સમસ્યા આવી. કૃપા કરીને પ્રિન્ટ (Ctrl+P) બટનનો ઉપયોગ કરો.');
+  } finally {
+    btn.innerHTML = originalHtml;
+    btn.disabled = false;
+  }
+}
+</script>
+</body>
+</html>
